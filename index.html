@@ -713,13 +713,13 @@ if(SR){$('#mic').hidden=false;$('#mic').onclick=()=>{
   try{s.start();$('#mic').setAttribute('aria-pressed','true');$('#wtext').value='';$('#wtext').placeholder='Listening'}catch(e){off()}}}
 
 /* ---------- sound ---------- */
-let ac=null,out=null,hiss=null;
+let ac=null,out=null,hiss=null,away=false;
 function boom(delay=0,size=1){
-  if(!S.fx||!ac)return;if(ac.state!=='running'){if(!document.hidden)ac.resume().then(()=>ac.state==='running'&&boom(delay,size));return}const t=ac.currentTime+delay,node=(type,f,q)=>{const n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();n.buffer=hiss;n.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;n.connect(b).connect(g).connect(out);return{n,b,g}};
+  if(!S.fx||!ac)return;if(away||document.hidden)return;if(ac.state!=='running'){ac.resume().then(()=>ac.state==='running'&&boom(delay,size));return}const t=ac.currentTime+delay,node=(type,f,q)=>{const n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();n.buffer=hiss;n.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;n.connect(b).connect(g).connect(out);return{n,b,g}};
   const w=node('bandpass',500,6);w.b.frequency.setValueAtTime(500,t);w.b.frequency.exponentialRampToValueAtTime(2400,t+.7);w.g.gain.setValueAtTime(.0001,t);w.g.gain.exponentialRampToValueAtTime(.1,t+.5);w.g.gain.exponentialRampToValueAtTime(.0001,t+.75);w.n.start(t);w.n.stop(t+.8);
   const o=ac.createOscillator(),g=ac.createGain(),b=t+.75;o.frequency.setValueAtTime(120,b);o.frequency.exponentialRampToValueAtTime(38,b+.5);g.gain.setValueAtTime(.0001,t);g.gain.setValueAtTime(.45*size,b);g.gain.exponentialRampToValueAtTime(.0001,b+.9);o.connect(g).connect(out);o.start(b);o.stop(b+1);
   const c=node('highpass',3800,1);c.g.gain.setValueAtTime(0,t);for(let i=0;i<24;i++){const s=b+.15+Math.random()*1.1;c.g.gain.setValueAtTime(.05*Math.random()*(1.4-(s-b)),s);c.g.gain.setValueAtTime(0,s+.012)}c.n.start(b);c.n.stop(b+1.5)}
-function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve();ac=new A();hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;hush();music()}return ac.resume()}
+function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve();ac=new A();hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;hush();music()}return away||document.hidden?ac.suspend():ac.resume()}
 function hush(){if(!ac)return;if(out)out.gain.setTargetAtTime(0,ac.currentTime,.08);out=ac.createGain();out.gain.value=.6;out.connect(ac.destination)}
 
 /* Background music, made live, all in one key and tempo so the parts flow into each other:
@@ -785,7 +785,7 @@ const wire=()=>{if(!song.wired){song.wired=true;const s=ac.createMediaElementSou
 function useSong(blob){if(song)song.pause();if(songUrl)URL.revokeObjectURL(songUrl);song=null;songUrl='';if(!blob)return;songUrl=URL.createObjectURL(blob);song=new Audio(songUrl);song.preload='auto';if(ac)wire()}
 const begin2=()=>{if(track()==='mine'||track()==='blend'&&song)toSong();else toGen()};
 async function soundOn(){
-  if(!S.music&&!S.fx)return;await audio();if(!ac||ac.state!=='running')return;
+  if(!S.music&&!S.fx)return;await audio();if(away||document.hidden){ac?.suspend();return}if(!ac||ac.state!=='running')return;
   if(S.music){to(mus,S.vol,.5);if(!playing)begin2();else if(playing==='song'&&song.paused)song.play().catch(()=>{});score()}
   showSound()}
 function musicOff(){if(!ac)return;to(mus,0,.15);setTimeout(()=>{if(S.music)return;song?.pause();if(!S.fx)ac.suspend()},800)}
@@ -811,7 +811,12 @@ $('#sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
   useSong(f);S.song=f.name.replace(/\.[^.]+$/,'').slice(0,60);S.track='blend';S.pick=true;S.music=true;save();tx('readwrite',o=>o.put(f,'__song')).catch(()=>toast('This song will play now, but could not be kept for next time.'));showSound();await soundOn();if(ac?.state==='running')begin2()};
 $('#sdel').onclick=()=>{const was=playing;useSong(null);S.song=null;S.track='piano';save();tx('readwrite',o=>o.delete('__song')).catch(()=>{});showSound();if(was)toGen()};
 const wake=()=>{if(!S.music&&!S.fx)return;soundOn().then(()=>{if(ac?.state==='running')for(const n of['click','keydown'])removeEventListener(n,wake,true)})};
-document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){song?.pause();ac.suspend()}else if(S.music||S.fx)soundOn()});
+/* silent whenever the page is closed, left, minimised, locked away or behind another tab */
+const quiet=()=>{song?.pause();if(ac&&ac.state!=='closed')ac.suspend()};
+const back=()=>{away=false;if(ac&&!document.hidden&&(S.music||S.fx))soundOn()};
+document.addEventListener('visibilitychange',()=>document.hidden?quiet():back());
+document.addEventListener('freeze',quiet);
+addEventListener('pagehide',()=>{away=true;quiet()});addEventListener('pageshow',e=>{if(e.persisted)back()});
 
 /* ---------- opening: music and fireworks begin together ---------- */
 async function opening(){
