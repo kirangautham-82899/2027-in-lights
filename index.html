@@ -6,6 +6,15 @@
 <meta name="theme-color" content="#071A3E">
 <title>2027 in lights</title>
 <meta name="description" content="Type a wish for 2027 and watch it go up as a firework. Add photos, plan it by month, and save the sky as a wallpaper.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 in lights">
+<meta property="og:description" content="A vision board made of fireworks. Type a wish for 2027 and watch it light up the sky.">
+<meta property="og:url" content="https://kirangautham-82899.github.io/2027-in-lights/">
+<meta property="og:image" content="https://kirangautham-82899.github.io/2027-in-lights/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wishes glowing as fireworks over the numerals 2027, reflected in water at dawn">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300;500&display=swap" rel="stylesheet" id="ff" media="print" onload="this.media='all';this.dataset.ok=1" onerror="this.dataset.ok=1">
@@ -240,9 +249,9 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
   <label class="sw">Firework sounds<input type="checkbox" role="switch" id="fOn"></label>
   <label class="vol">Volume<input type="range" id="mVol" min="0.1" max="1" step="0.05"></label>
   <fieldset id="tracks"><legend>What plays</legend>
+    <label class="tk"><input type="radio" name="tk" value="piano"><span>Piano<small>First Light, then Auld Lang Syne</small></span></label>
     <label class="tk"><input type="radio" name="tk" value="blend"><span>Blend<small id="bsay"></small></span></label>
     <label class="tk"><input type="radio" name="tk" value="box"><span>Music box<small>Auld Lang Syne</small></span></label>
-    <label class="tk"><input type="radio" name="tk" value="piano"><span>Piano<small>First Light, written for this page</small></span></label>
     <label class="tk" id="mine2" hidden><input type="radio" name="tk" value="mine"><span>My song<small id="sname"></small></span></label>
   </fieldset>
   <div class="own"><label class="file"><span id="sadd2">Add a song from your device</span><input type="file" accept="audio/*" class="vh" id="sfile"></label><button id="sdel" hidden>Remove it</button></div>
@@ -716,7 +725,7 @@ function hush(){if(!ac)return;if(out)out.gain.setTargetAtTime(0,ac.currentTime,.
 /* Background music, made live, all in one key and tempo so the parts flow into each other:
    a music box playing Auld Lang Syne (traditional), and First Light, a piano piece written for this page.
    A song from the user's own device can join the blend. */
-let mus=null,room=null,gen=null,sng=null,song=null,songUrl='',playing='',barAt=0,bar=0;
+let ear2=null,mus=null,room=null,gen=null,sng=null,song=null,songUrl='',playing='',barAt=0,bar=0;
 const BEAT=1.08,hz=n=>440*2**((n-69)/12);
 const F=[41,57,60,65],C=[48,55,60,64],Bb=[46,58,62,65],Am=[45,55,60,64],Dm=[38,57,60,65],Bm=[46,57,62,65];
 const BOX=[
@@ -729,37 +738,50 @@ const PIANO=[
  [Dm,[77,2],[76,1],[72,1]],[Am,[69,3],[67,1]],[Bm,[70,1],[69,1],[65,2]],[C,[67,3],[72,1]],
  [F,[81,2],[79,1],[77,1]],[Am,[76,3],[72,1]],[Bm,[74,1.5],[77,.5],[82,2]],[C,[79,4]],
  [Dm,[77,1],[76,1],[74,2]],[Am,[72,3],[69,1]],[Bm,[70,1],[72,1],[74,1],[67,1]],[F,[65,4]]];
-const LINK=[F,C],SOFT=[72,74,77,79,81,84];
-const part=(k,n)=>Array.from({length:n},(_,i)=>[k,i]);
-const PLAN={blend:[...part('rest',2),...part('box',16),...part('link',2),...part('piano',16),...part('link',2)],box:[...part('rest',2),...part('box',16),...part('rest',2)],piano:[...part('link',1),...part('piano',16),...part('link',1)]};
+const LINK=[F,C];
+const part=(k,n,from=0)=>Array.from({length:n},(_,i)=>[k,i+from]);
+/* blend: the music box sings, the piano rises under it and takes over, then they finish together */
+const PLAN={
+ piano:[...part('link',1),...part('piano',16),...part('link',2),...part('keys',16),...part('link',1,1)],
+ blend:[...part('link',2),...part('box',16),...part('link',2),...part('piano',16),...part('link',2),...part('duet',8,8),...part('link',2)],
+ box:[...part('link',2),...part('box',16),...part('link',2)]};
+const MIX={link:[.7,.06,1],box:[.72,0,.085],piano:[.62,.084,.168],keys:[.62,.08,.168],duet:[.74,.06,.092]}; // chords, left hand, melody
 function pad(n,at,len,v){const g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(380,at);f.frequency.linearRampToValueAtTime(820,at+len*.5);f.frequency.linearRampToValueAtTime(380,at+len+2);
   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+1.6);g.gain.setValueAtTime(v,at+len-.4);g.gain.linearRampToValueAtTime(0,at+len+2.2);f.connect(g).connect(gen);
-  for(const c of[-5,5]){const o=ac.createOscillator();o.type='triangle';o.frequency.value=hz(n);o.detune.value=c;o.connect(f);o.start(at);o.stop(at+len+2.3)}}
-function ring(n,at,v,parts,hit){for(const[m,k,d]of parts){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz(n)*m;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v*k,at+hit);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(gen);o.start(at);o.stop(at+d+.05)}}
-const bell=(n,at,v)=>ring(n,at,v,[[1,1,2.8],[2,.28,1.6],[4.02,.07,.7]],.012);
-const key=(n,at,v)=>{const l=clamp(4.6-(n-48)*.05,2,4.6);ring(n,at,v,[[1,1,l],[2.001,.42,l*.65],[3.003,.16,l*.42],[4.008,.08,l*.28]],.007)};
-/* rolling left hand: two gentle waves per bar */
-const roll=(ch,at,v)=>[ch[0]+12,ch[1],ch[2],ch[3],ch[2],ch[3],ch[2],ch[1]].forEach((n,i)=>key(n<48?n+12:n,at+i*BEAT/2+Math.random()*.018,v*(i?i===4?.85:.68:1)));
-function play(kind,i,at){
-  const len=BEAT*4,row=kind==='box'?BOX[i]:kind==='piano'?PIANO[i]:null,ch=row?row[0]:LINK[i%2],p=kind==='piano'?.55:1;
-  ch.forEach((n,k)=>pad(n,at,len,(k?.042:.08)*p));
-  if(kind==='piano')roll(ch,at,.07);else if(kind==='link')roll(ch,at,.045);else if(kind==='box'&&i>7&&track()==='blend')roll(ch,at,.028); // the piano slips in under the second verse
-  if(row){let b=0;for(const[n,d]of row.slice(1)){const w=at+b*BEAT+Math.random()*.02;if(kind==='box')bell(n+12,w,.085);else{key(n,w,.14);if(d>=2&&i%4===3)bell(n+12,w+BEAT,.03)}b+=d}}
-  else for(let k=0;k<4;k++)if(k===0||Math.random()<.5)bell(SOFT[Math.floor(Math.random()*6)],at+k*BEAT+Math.random()*.1,.045)}
-const track=()=>S.track==='mine'&&!song?'blend':S.track;
+  for(const c of[-4,4]){const o=ac.createOscillator();o.type='triangle';o.frequency.value=hz(n);o.detune.value=c;o.connect(f);o.start(at);o.stop(at+len+2.3)}}
+function ring(n,at,v,parts,hit,out){for(const[m,k,d]of parts){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz(n)*m;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v*k,at+hit);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(out);o.start(at);o.stop(at+d+.05)}}
+const bell=(n,at,v)=>ring(n,at,v,[[1,1,2.8],[2,.26,1.6],[4.02,.05,.6]],.012,gen.right);
+/* two strings a hair apart, and upper tones that open up only when a note is played louder */
+const key=(n,at,v)=>{const l=clamp(4.8-(n-48)*.05,2,4.8),b=clamp(v/.12,.45,1.15);ring(n,at,v,[[1,.62,l],[1.0009,.42,l*.9],[2.001,.4*b,l*.62],[3.004,.15*b,l*.4],[4.01,.07*b,l*.26]],.009,gen.left)};
+const near=()=>Math.random()*.014;
+const roll=(ch,at,v,B)=>[ch[0]+12,ch[1],ch[2],ch[3],ch[2],ch[3],ch[2],ch[1]].forEach((n,i)=>key(n<48?n+12:n,at+i*B/2+near(),v*(i?i===4?.82:.66:1)));
+const swell=i=>.84+.16*Math.sin(Math.PI*(i%4+.5)/4); // each four-bar phrase breathes
+function play(kind,i,at,B){
+  const row=kind==='piano'?PIANO[i]:kind==='link'?null:BOX[i],ch=row?row[0]:LINK[i%2],[c,h,m]=MIX[kind],d=swell(i);
+  ch.forEach((n,k)=>pad(n,at,B*4,(k?.042:.08)*c));
+  const hand=kind==='box'&&i>7&&track()==='blend'?.012+.004*(i-8):h;if(hand)roll(ch,at,hand*d,B);
+  if(!row){[ch[2]+12,ch[3]+12,ch[1]+24].forEach((n,k)=>bell(n,at+(k+1)*B+near(),.04));return}
+  let b=0;for(const[n,len]of row.slice(1)){const w=at+b*B+near(),v=m*d*(b===0?1:.88);
+    if(kind==='box')bell(n+12,w,v);else if(kind==='duet'){bell(n+12,w,v);key(n,w,v*.95)}
+    else{key(n,w,v);if(kind==='piano'&&i>7&&len>=2&&track()==='blend')bell(n+12,w+B,.032)} // the music box answers from far away
+    b+=len}}
+const track=()=>S.track==='mine'&&!song?'piano':S.track;
 const to=(g,v,s)=>{g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(v,ac.currentTime,s)};
-function toGen(slow=1){playing='gen';if(gen)to(gen,0,.5);gen=ac.createGain();gen.gain.value=0;gen.connect(mus);gen.connect(room);to(gen,1,slow);bar=0;barAt=0;if(song&&!song.paused){to(sng,0,slow);const s=song;setTimeout(()=>{if(playing==='gen')s.pause()},slow*5000)}}
-function toSong(){playing='song';if(gen)to(gen,0,1.3);song.loop=track()==='mine';song.currentTime=0;to(sng,.9,1.3);song.play().catch(()=>{if(playing==='song'){toGen();toast('That song could not be played. Try an MP3 or M4A file.')}})}
+function toGen(slow=1){playing='gen';if(gen)to(gen,0,.5);gen=ac.createGain();gen.gain.value=0;gen.connect(mus);gen.connect(room);for(const[k,p]of[['left',-.2],['right',.24]]){const n=ac.createStereoPanner?ac.createStereoPanner():ac.createGain();if(n.pan)n.pan.value=p;n.connect(gen);gen[k]=n}to(gen,1,slow);bar=0;barAt=0;if(song&&!song.paused){to(sng,0,slow);const s=song;setTimeout(()=>{if(playing==='gen')s.pause()},slow*5000)}}
+function toSong(){playing='song';if(gen)to(gen,0,1.6);song.loop=track()==='mine';song.currentTime=0;to(sng,song.even||.15,1.4);song.play().catch(()=>{if(playing==='song'){toGen();toast('That song could not be played. Try an MP3 or M4A file.')}})}
 function score(){
   if(!ac||ac.state!=='running'||!S.music||!playing)return;const k=track();
-  if(playing==='song'){if(k==='blend'&&song.duration-song.currentTime<7)toGen(1.5);return}
+  if(playing==='song'){if(k==='blend'&&song.duration-song.currentTime<7)toGen(1.6);else even();return}
   if(barAt<ac.currentTime)barAt=ac.currentTime+.08;
   const plan=PLAN[k]||PLAN.blend;
-  while(barAt<ac.currentTime+3){if(k==='blend'&&song&&bar===plan.length)return toSong();const[a,i]=plan[bar%plan.length];play(a,i,barAt);bar++;barAt+=BEAT*4}}
+  while(barAt<ac.currentTime+3){if(k==='blend'&&song&&bar===plan.length)return toSong();const[a,i]=plan[bar%plan.length];const B=BEAT*(a==='link'?1.05:i%16===15?1.04:1);play(a,i,barAt,B);bar++;barAt+=B*4}}
+/* quiet and loud recordings are brought to the same level as the music made here */
+function even(){if(!ear2)return;const b=even.b||(even.b=new Float32Array(ear2.fftSize));ear2.getFloatTimeDomainData(b);let s=0;for(const v of b)s+=v*v;s=Math.sqrt(s/b.length);if(s<.004)return;song.rms=song.rms?song.rms*.85+s*.15:s;song.even=clamp(.075/song.rms,.12,1.8);if(song.currentTime>1)to(sng,song.even,1.4)}
 function music(){mus=ac.createGain();mus.gain.value=0;const lim=ac.createDynamicsCompressor();lim.threshold.value=-12;lim.ratio.value=5;mus.connect(lim).connect(ac.destination);mus.lim=lim;
-  const n=ac.sampleRate*3,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
-  room=ac.createConvolver();room.buffer=ir;const w=ac.createGain();w.gain.value=.5;room.connect(w).connect(mus);sng=ac.createGain();sng.gain.value=0;sng.connect(mus);if(song)wire();setInterval(score,700)}
-const wire=()=>{if(!song.wired){song.wired=true;ac.createMediaElementSource(song).connect(sng)}};
+  const n=ac.sampleRate*3,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<n;i++){lp+=(.5*(1-i/n)+.06)*(Math.random()*2-1-lp);d[i]=lp*(1-i/n)**2.6}} // a soft hall: the echo loses its brightness as it fades
+  
+  room=ac.createConvolver();room.buffer=ir;const w=ac.createGain();w.gain.value=.5;room.connect(w).connect(mus);sng=ac.createGain();sng.gain.value=0;sng.connect(mus);ear2=ac.createAnalyser();ear2.fftSize=16384;if(song)wire();setInterval(score,700)}
+const wire=()=>{if(!song.wired){song.wired=true;const s=ac.createMediaElementSource(song);s.connect(sng);s.connect(ear2)}};
 function useSong(blob){if(song)song.pause();if(songUrl)URL.revokeObjectURL(songUrl);song=null;songUrl='';if(!blob)return;songUrl=URL.createObjectURL(blob);song=new Audio(songUrl);song.preload='auto';if(ac)wire()}
 const begin2=()=>{if(track()==='mine'||track()==='blend'&&song)toSong();else toGen()};
 async function soundOn(){
@@ -769,12 +791,12 @@ async function soundOn(){
 function musicOff(){if(!ac)return;to(mus,0,.15);setTimeout(()=>{if(S.music)return;song?.pause();if(!S.fx)ac.suspend()},800)}
 
 if(S.music==null)S.music=true;if(S.fx==null)S.fx=S.sound!==false;delete S.sound;
-if(!(S.vol>0&&S.vol<=1))S.vol=.8;if(!['blend','box','piano','mine'].includes(S.track))S.track='blend';
+if(!(S.vol>0&&S.vol<=1))S.vol=.8;if(!['blend','box','piano','mine'].includes(S.track)||!S.pick)S.track='piano';
 function showSound(){
   $('#sound').classList.toggle('playing',S.music);$('#sword').textContent=S.music?'Music on':'Music off';$('#sound').setAttribute('aria-label',S.music?'Music is on. Music settings':'Music is off. Music settings');
   $('#mOn').checked=S.music;$('#fOn').checked=S.fx;$('#mVol').value=S.vol;$('#tracks').querySelectorAll('input').forEach(i=>i.checked=i.value===track());
   $('#mine2').hidden=$('#sdel').hidden=!song;$('#sname').textContent=S.song||'';$('#sadd2').textContent=song?'Change song':'Add a song from your device';
-  $('#bsay').textContent=song?'Your song, the music box and the piano, in turn':'Music box and piano, flowing into each other'}
+  $('#bsay').textContent=song?'Your song, the music box and the piano, in turn':'Music box and piano, taking turns, then together'}
 showSound();
 const tunes=on=>{$('#tunes').hidden=!on;$('#sound').setAttribute('aria-expanded',on);if(on){closePanel();showSound();$('#mOn').focus()}};
 $('#sound').onclick=()=>tunes($('#tunes').hidden);
@@ -783,11 +805,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tunes').hidden
 $('#mOn').onchange=e=>{S.music=e.target.checked;save();S.music?soundOn():musicOff();showSound()};
 $('#fOn').onchange=e=>{S.fx=e.target.checked;save();if(S.fx)soundOn().then(()=>boom(0,.7));else{hush();if(!S.music)musicOff()}};
 $('#mVol').oninput=e=>{S.vol=+e.target.value;save();if(ac&&S.music)to(mus,S.vol,.08)};
-$('#tracks').onchange=e=>{S.track=e.target.value;S.music=true;save();showSound();soundOn().then(()=>{if(ac?.state==='running')begin2()})};
+$('#tracks').onchange=e=>{S.track=e.target.value;S.pick=true;S.music=true;save();showSound();soundOn().then(()=>{if(ac?.state==='running')begin2()})};
 $('#sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>6e7)return toast('That file is over 60 MB. Choose a shorter song.');
   const test=new Audio(),u=URL.createObjectURL(f),ok=await new Promise(r=>{test.onloadedmetadata=()=>r(true);test.onerror=()=>r(false);test.src=u});URL.revokeObjectURL(u);if(!ok)return toast('That song could not be played. Try an MP3 or M4A file.');
-  useSong(f);S.song=f.name.replace(/\.[^.]+$/,'').slice(0,60);S.track='blend';S.music=true;save();tx('readwrite',o=>o.put(f,'__song')).catch(()=>toast('This song will play now, but could not be kept for next time.'));showSound();await soundOn();if(ac?.state==='running')begin2()};
-$('#sdel').onclick=()=>{const was=playing;useSong(null);S.song=null;S.track='blend';save();tx('readwrite',o=>o.delete('__song')).catch(()=>{});showSound();if(was==='song')toGen()};
+  useSong(f);S.song=f.name.replace(/\.[^.]+$/,'').slice(0,60);S.track='blend';S.pick=true;S.music=true;save();tx('readwrite',o=>o.put(f,'__song')).catch(()=>toast('This song will play now, but could not be kept for next time.'));showSound();await soundOn();if(ac?.state==='running')begin2()};
+$('#sdel').onclick=()=>{const was=playing;useSong(null);S.song=null;S.track='piano';save();tx('readwrite',o=>o.delete('__song')).catch(()=>{});showSound();if(was)toGen()};
 const wake=()=>{if(!S.music&&!S.fx)return;soundOn().then(()=>{if(ac?.state==='running')for(const n of['click','keydown'])removeEventListener(n,wake,true)})};
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){song?.pause();ac.suspend()}else if(S.music||S.fx)soundOn()});
 
