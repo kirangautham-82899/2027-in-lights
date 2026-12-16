@@ -91,7 +91,7 @@ label.f{display:grid;gap:6px;font-size:14px;color:var(--soft)}
 .f :focus{border-color:var(--ink)}
 .f textarea{font-size:20px;font-weight:500;line-height:1.3}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#kinds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border:0;padding:0;margin:0}
+#kinds{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;border:0;padding:0;margin:0}
 #kinds legend{font-size:14px;color:var(--soft);padding:0;margin-bottom:6px}
 #kinds button{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#12305F}
 #kinds canvas{width:100%;height:100%;display:block}
@@ -130,6 +130,37 @@ label.f{display:grid;gap:6px;font-size:14px;color:var(--soft)}
 #mine .st{gap:14px}#mine .go{flex:none;width:auto;height:auto;min-height:36px;padding:0 10px;border-radius:18px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8FA6C4}
 #mine .st div{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35;padding:8px 0}#mine .st small{display:block;color:var(--soft);font-size:14px}
 #mine .st div label{min-height:32px}
+#panel{scrollbar-width:thin;scrollbar-color:#8FA6C4 transparent}.end .solid{white-space:nowrap}
+#goals{scrollbar-width:thin;scrollbar-color:#8FA6C4 transparent;width:min(700px,calc(100vw - 24px));padding-bottom:0;scroll-padding:24px 0 96px}
+.ct{padding:22px 0 20px;border-bottom:1px solid var(--line)}
+.ct header{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 14px;align-items:center}
+.ct canvas{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:#12305F}
+.ct h3{font:600 19px/1.25 var(--ui);margin:0;align-self:end;overflow-wrap:anywhere}
+.ct header small{grid-column:2;align-self:start;color:var(--soft);font-size:15px}
+.ct header b{font-weight:500;font-size:14px;color:var(--soft);white-space:nowrap}
+.gl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;margin-top:14px;padding:12px;border-radius:20px 20px 20px 6px;background:#fff}
+.gl.on{box-shadow:0 0 0 2px var(--ink)}
+.gl .ph{width:72px;height:72px;border-radius:50%;background:#D9E5F0 center/cover;display:grid;place-items:center;text-align:center;padding:0 14px;font-size:14px;line-height:1.2;font-weight:500;cursor:pointer}
+.gl .ph:hover{background-color:#C9D9E8}
+.gl .nm,.gl .cp{display:block;width:100%;resize:none;overflow:hidden;line-height:1.35;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;outline-offset:2px;padding:6px 0;font-size:17px;font-weight:600}
+.gl .cp{font-size:16px;font-weight:400}
+.gl ::placeholder,#goals .ad ::placeholder,#gname::placeholder{color:var(--soft);opacity:1;font-weight:400}
+.gl .ac{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}
+.gl .ac>*{min-height:40px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8FA6C4}
+.gl .how{margin:2px 0 4px;font-size:15px;color:var(--soft)}
+.gone{display:flex;justify-content:space-between;align-items:center;margin-top:14px;min-height:48px;padding:0 16px;border-radius:16px;background:#fff;color:var(--soft)}
+.gone button,.ct .rm{min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ct .rm{font-size:15px;font-weight:500}
+.ad{display:flex;gap:8px;margin-top:14px}
+.ad input,#gname{flex:1;min-width:0;width:100%;height:48px;border:1.5px solid #8FA6C4;border-radius:24px;background:#fff;padding:0 18px;font-size:16px;font-weight:400}
+.add2{flex:none;min-height:48px;padding:0 18px;border-radius:24px;background:#D9E5F0;font-weight:600}.add2:hover{background:var(--ink);color:#fff}
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:6px;font-size:15px;color:var(--soft)}
+.ex button{min-height:40px;text-align:left;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8FA6C4}
+#gnew{display:flex;gap:8px;align-items:flex-end;padding:22px 0}#gnew .f{flex:1;min-width:0}
+#goals .foot{position:sticky;bottom:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 -32px;padding:14px 32px;background:var(--mist);border-top:1px solid var(--line)}
+#gsay{color:var(--soft);font-size:15px}#gdone{flex:none}
+.cap input{font-size:16px;font-weight:400}
+.two2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#hello #plan{background:#fff;color:var(--ink);text-shadow:none}#hello #plan:hover{background:var(--gold);border-color:var(--gold)}
 #check{width:min(480px,calc(100vw - 24px))}
 #check .wishname{font-size:24px;font-weight:600;line-height:1.25;margin:22px 0 18px;color:var(--ink);overflow-wrap:anywhere}
 #cacts{display:grid;gap:8px}
@@ -214,6 +245,8 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
 .acts>*:hover{border-color:var(--ink)}
 
 @media(max-width:700px){
+ #year>button{padding:0 7px;font-size:14px}
+ #goals{padding:24px 16px 0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0}#goals .foot{margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
  .links button:not(.save){width:44px;padding:0;justify-content:center}.links button:not(.save) span{display:none}
  #hello{top:96px}#hello p{font-size:16px}
  .top{padding:calc(14px + env(safe-area-inset-top)) 16px 0}
@@ -270,7 +303,7 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
 <section id="hello" aria-labelledby="hi" hidden>
   <h2 id="hi">A vision board made of fireworks</h2>
   <p>Type what you want from 2027. Each wish lights up the sky, and you can give it a photo, a month and small steps.</p>
-  <button id="show">Show me how it works</button>
+  <div class="two2"><button id="plan">Plan by category</button><button id="show">Show me how it works</button></div>
 </section>
 
 <main class="water">
@@ -283,6 +316,7 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
     <button id="go">Launch</button>
   </form>
   <div id="year">
+    <button id="toGoals" data-tip="See and add goals by category: money, career, travel and more">Goals</button>
     <button id="all" aria-pressed="true" data-tip="See every wish at once">All year</button>
     <div id="months" role="group" aria-label="Look at one month"></div>
     <button id="mix" data-tip="Space your fireworks out again" hidden>Tidy up</button>
@@ -300,7 +334,8 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
     <small id="phint"></small></div></div>
   <details id="pinhow"><summary>How to add a Pinterest photo</summary><ol id="pinsteps"></ol></details>
   <label class="f">Wish<textarea id="ptext" rows="2" maxlength="80"></textarea></label>
-  <fieldset id="kinds"><legend>Firework: <span id="kname"></span></legend></fieldset>
+  <label class="f cap">Short caption on the firework (optional)<input id="pcap" maxlength="40"></label>
+  <fieldset id="kinds"><legend>Category: <span id="kname"></span></legend></fieldset>
   <div class="two">
     <label class="f">By when<select id="pmonth"></select></label>
     <label class="f">Size<select id="psize"><option value=".75">Small</option><option value="1">Medium</option><option value="1.4">Large</option></select></label>
@@ -319,6 +354,15 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
 <dialog id="mine" aria-labelledby="mh">
   <button class="x" data-close aria-label="Close">×</button>
   <h2 id="mh">Your 2027 so far</h2><p id="mp"></p><button class="solid" id="checkin">Check in now</button><div id="mlist"></div>
+</dialog>
+
+<dialog id="goals" aria-labelledby="gh">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h2 id="gh">Your goals for 2027</h2>
+  <p>Write a goal under any part of your life. Each one becomes a firework in your sky. Add a photo to see it come alive.</p>
+  <div id="glist"></div>
+  <form id="gnew"><label class="f">Add your own category<input id="gname" maxlength="30" placeholder="For example, Spirituality" autocomplete="off"></label><button class="add2">Add category</button></form>
+  <div class="foot"><span id="gsay" role="status"></span><button type="button" class="solid" id="gdone">See my sky</button></div>
 </dialog>
 
 <dialog id="check" aria-labelledby="ch">
@@ -359,16 +403,21 @@ const TOUCH=matchMedia('(pointer: coarse)').matches;
 /* ---------- words and colours ---------- */
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const KIND={ // each part of life has its own firework
- life:{n:'Life',c:['#FFE3D3','#FF8A66']},
- health:{n:'Health',c:['#CFFFE4','#3FE49A']},
- money:{n:'Money',c:['#FFEDB0','#FFB830']},
- travel:{n:'Travel',c:['#D5F1FF','#5CC3FF']},
- love:{n:'People',c:['#FFD3E1','#FF5C8D']},
- work:{n:'Work',c:['#FFE2B8','#FF6A3A']},
- learn:{n:'Learning',c:['#EADBFF','#B48CFF']}};
+ money:{n:'Money',a:'money goal',h:'Savings, investing, income, debt-free',c:['#FFEDB0','#FFB830'],x:['Build a ₹10 lakh emergency fund','Start a monthly SIP and never skip it']},
+ work:{n:'Career',a:'career goal',h:'Roles, skills, launches, milestones',c:['#FFE2B8','#FF6A3A'],x:['Lead a project I’m proud of']},
+ life:{n:'Life',a:'life goal',h:'Habits, home, who you’re becoming',c:['#FFE3D3','#FF8A66'],x:['Wake up at 6 and journal daily']},
+ health:{n:'Health & fitness',a:'health goal',h:'Movement, sleep, food, energy',c:['#CFFFE4','#3FE49A'],x:['Run my first 10K']},
+ travel:{n:'Travel',a:'travel goal',h:'Places you want to see',c:['#D5F1FF','#5CC3FF'],x:['See the northern lights in Norway','Kyoto in autumn']},
+ buy:{n:'Things to buy',a:'thing to buy',h:'What you’re saving up for',c:['#D2FFFB','#25CFD0'],x:['A new MacBook Pro']},
+ love:{n:'Relationships',a:'relationship goal',h:'Family, friends, partner, community',c:['#FFD3E1','#FF5C8D'],x:['Sunday dinners with family every month']},
+ learn:{n:'Learning',a:'learning goal',h:'Books, courses, languages, hobbies',c:['#EADBFF','#B48CFF'],x:['Read 24 books']}};
+/* categories people add themselves borrow a shape and get a colour of their own */
+const OWN=[['learn','#F6DBFF','#DB6BFF'],['life','#F1FFC9','#B4DE3C'],['travel','#DDE3FF','#8497FF'],['work','#FFFFFF','#C9DCF2']];
+const own=c=>OWN[c.i%OWN.length],catOf=w=>w.cat&&S.cats.find(c=>c.id===w.cat);
 const GUESS=[
+ ['buy',/\b(buy|macbook|iphone|ipad|laptop|camera|new (phone|car|bike|watch|bag|shoes|tv|house|home))\b/i],
  ['health',/\b(run|gym|10k|5k|marathon|health|fit|sleep|yoga|weight|eat|water|walk|swim|meditat\w*|cycl\w*|strong\w*|quit)\b/i],
- ['money',/[₹$€£]|\b(save|saving|savings|money|fund|invest\w*|sip|debt|loan|salary|income|buy|crore|lakh|budget|rich)\b/i],
+ ['money',/[₹$€£]|\b(save|saving|savings|money|fund|invest\w*|sip|debt|loan|salary|income|crore|lakh|budget|rich)\b/i],
  ['travel',/\b(travel|trip|visit|see the|fly|flight|beach|mountain\w*|japan|kyoto|paris|norway|bali|europe|abroad|passport|road ?trip|northern lights|trek|hike)\b/i],
  ['love',/\b(family|friend\w*|love|partner|married|marry|wedding|mom|mum|dad|parents|kids|baby|date|sister|brother|together)\b/i],
  ['work',/\b(job|career|work|promotion|business|startup|launch|client\w*|project|lead|freelance|office|portfolio|raise|app)\b/i],
@@ -385,10 +434,11 @@ const css=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 const DEV={phone:['Phone',1179,2556],tablet:['Tablet',2048,2732],laptop:['Laptop',2880,1800]};
 
 /* ---------- what we remember ---------- */
-let S={wishes:[],sky:'blue',seed:1,letter:'',sealed:false};
+let S={wishes:[],cats:[],sky:'blue',seed:1,letter:'',sealed:false};
 try{const s=JSON.parse(localStorage.getItem('lights2027')||'null');if(s&&Array.isArray(s.wishes))S={...S,...s}}catch(e){}
 if(!SKY[S.sky])S.sky='blue';
 const stepsOf=w=>(Array.isArray(w.steps)?w.steps:w.step?[{t:w.step,d:false}]:[]).slice(0,6).map(s=>({t:String(s.t||'').slice(0,80),d:!!s.d})).filter(s=>s.t);
+if(!Array.isArray(S.cats))S.cats=[];
 for(const w of S.wishes){w.steps=stepsOf(w);delete w.step}
 const save=()=>{try{localStorage.setItem('lights2027',JSON.stringify(S))}catch(e){toast('This browser is not saving your wishes. Make a backup from Save.')}dirty=true};
 let dbp;const db=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('lights2027',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
@@ -416,6 +466,7 @@ function rays(kind,seed){
   if(kind==='health'){ring(40,1,.03,{dot:1});ring(32,.84,.03,{dot:1});ring(26,.68,.03,{dot:1,t:.7})}
   if(kind==='money'){ring(52,.98,.28,{g:.42,w:.8,spark:1})}
   if(kind==='travel'){ring(13,1,.08,{g:.2,w:2.6,t:1.9});ring(26,.66,.1,{w:.6,t:.6})}
+  if(kind==='buy'){ring(9,1,.02,{w:2,t:1.8,split:1});ring(28,.72,.03,{dot:1,t:.8})}
   if(kind==='love'){for(let i=0;i<56;i++){const t=i/56*TAU,x=16*Math.sin(t)**3/15,y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/14;o.push({a:Math.atan2(y,x),l:Math.max(.56,Math.hypot(x,y)),g:0,w:.8,t:1.25})}}
   if(kind==='work'){ring(17,.84,.06,{w:1.3,split:1});ring(22,.62,.06,{w:.6,t:.6})}
   if(kind==='learn'){ring(44,1,.06,{curl:.95});ring(22,.7,.04,{curl:.95,t:.7})}
@@ -444,7 +495,7 @@ function sprite(kind,col,R,seed){
   if(!s){if(sprites.size>90)sprites.delete(sprites.keys().next().value);s=document.createElement('canvas');s.width=s.height=Math.ceil(R*3);bloom(s.getContext('2d'),kind,col,R*1.5,R*1.5,R,1,seed);sprites.set(k,s)}
   return s;
 }
-const colOf=w=>w.done?['#FFF6D6','#FFB52E']:KIND[w.kind].c;
+const colOf=w=>w.done?['#FFF6D6','#FFB52E']:catOf(w)?own(catOf(w)).slice(1):KIND[w.kind].c;
 
 /* ---------- the scene: the same code paints the screen, the wallpaper and the video ---------- */
 let NM={w:330,h:73,l:0,d:0};
@@ -473,7 +524,7 @@ function settle(v){ // give a new wish a clear patch; if there is none, everythi
 }
 function lines(x,t,w){const o=[];let l='';for(const a of t.split(/\s+/)){const n=l?l+' '+a:a;if(l&&x.measureText(n).width>w){o.push(l);l=a}else l=n}if(l)o.push(l);return o}
 function words(x,v,w,cx,cy,r,pic){
-  const t=w.text.trim();if(!t)return;x.save();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(4,12,36,.75)';x.shadowBlur=r*.16;
+  const t=(w.cap||w.text).trim();if(!t)return;x.save();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(4,12,36,.75)';x.shadowBlur=r*.16;
   let fs,ls,lh;const set=f=>{fs=f;lh=fs*1.16;x.font=`500 ${fs}px Onest, sans-serif`};
   if(pic){set(Math.max(r*.25,v.mode==='screen'?12*v.k:0));ls=lines(x,t,Math.max(r*2.5,fs*8));if(ls.length>3){ls=ls.slice(0,3);ls[2]+='…'}cy+=r*1.16+lh/2}
   else{set(r*.4);while(ls=lines(x,t,r*1.62),(ls.length*lh>r*1.3||ls.some(l=>x.measureText(l).width>r*1.7))&&fs>r*.15)set(fs*.93);cy-=(ls.length-1)*lh/2}
@@ -481,7 +532,7 @@ function words(x,v,w,cx,cy,r,pic){
 }
 /* blurred shadows are slow to draw, so words are drawn once and reused until they change */
 function label(o,v,w,m,r,al){
-  const pic=pics.has(w.id),k=[w.text,Math.round(r),pic].join('|');let c=v.labels.get(w.id);
+  const pic=pics.has(w.id),k=[w.cap||w.text,Math.round(r),pic].join('|');let c=v.labels.get(w.id);
   if(!c||c.k!==k){const e=document.createElement('canvas');e.width=Math.ceil(r*5+120*v.k);e.height=Math.ceil(r*5+60*v.k);words(e.getContext('2d'),v,w,e.width/2,e.height/2,r,pic);c={k,e};v.labels.set(w.id,c)}
   const s=m.r/r,W=c.e.width*s,H=c.e.height*s;o.globalAlpha=al;o.drawImage(c.e,m.x-W/2,m.y-H/2,W,H);o.globalAlpha=1}
 function lens(x,w,cx,cy,r,al){
@@ -602,7 +653,7 @@ async function photos(files){
   for(const f of fs)try{const w=make('');await launch(w,await shrink(f));id=w.id}catch(_){bad++}
   if(bad)toast(`${bad} of ${fs.length} photos could not be read. Try JPG or PNG.`);else if(fs.length===1)openPanel(id);else toast(`${fs.length} photos launched. Tap one to give it words.`);
 }
-document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(f.length&&!document.querySelector('dialog[open]')){e.preventDefault();photos(f)}});
+document.addEventListener('paste',e=>{if($('#goals').open)return pasteGoal(e);const f=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(f.length&&!document.querySelector('dialog[open]')){e.preventDefault();photos(f)}});
 addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
 addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();if(!document.querySelector('dialog[open]'))photos(e.dataTransfer.files)}});
 $('#mix').onclick=()=>{const old=S.wishes.map(w=>[w,w.pos[V.cls]]);S.seed++;S.wishes.forEach(w=>delete w.pos[V.cls]);save();toast('Tidied up','Undo',()=>{old.forEach(([w,p])=>w.pos[V.cls]=p);save()})};
@@ -633,6 +684,7 @@ function guide(){
 }
 const STEPS=[
  ['#wish','Launch a wish','Type anything you want from 2027 and press Launch. The picture button adds a photo, and the microphone lets you say it instead.'],
+ ['#toGoals','Plan by category','Prefer a list? Goals has a place for money, career, travel and every other part of life. Whatever you add there becomes a firework too.'],
  ['sky','Open a firework','Click one to add a photo, pick a month and list small steps. A gold ring fills as you tick them off. When it happens, mark “It came true”.'],
  ['#year','Travel through the year','Slide across the months to see your plans. “Progress” shows what to do next and has a monthly check-in. “Play” launches everything in order.'],
  ['#toLetter','Write to December','Leave yourself a letter now. It stays sealed until the last day of 2027.'],
@@ -699,6 +751,7 @@ function monthly(){const n=new Date();if(n.getFullYear()!==2027||n.getMonth()<1|
 
 /* ---------- ideas, starting with the parts of life that have no wish yet ---------- */
 const IDEAS={
+ buy:['A new laptop','A camera for my trips','A proper desk for my room','A gift for my parents'],
  health:['Run my first 10K','Sleep eight hours a night','Learn to swim','Cook at home five days a week','Walk 8,000 steps a day'],
  money:['Save my first ₹1 lakh','Pay off my credit card','Start a monthly investment','Build a six-month emergency fund','Save for something I love'],
  travel:['See the northern lights','Take a solo trip','Visit a country I have never seen','Watch a sunrise from a mountain','Go on a road trip with friends'],
@@ -712,6 +765,48 @@ function idea(){const has=new Set(S.wishes.map(w=>w.kind)),used=new Set([lastIde
 let hinted=null;
 $('#idea').onclick=()=>{hinted=idea();$('#wtext').value=hinted[1];$('#idea').textContent='Another idea';if(!TOUCH)$('#wtext').focus()};
 $('#wtext').addEventListener('input',()=>{if(!$('#wtext').value)$('#idea').textContent='Give me an idea'});
+
+/* ---------- goals: the same wishes as the sky, as a list by category ---------- */
+let gOn=null;const fresh=new Set();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e};
+const groups=()=>[...Object.entries(KIND).map(([k,d])=>({...d,id:k,k})),...S.cats.map(c=>({id:c.id,k:own(c)[0],c:own(c).slice(1),n:c.n,a:'goal',h:'Your own category',x:[],mine:true}))];
+const within=g=>S.wishes.filter(w=>(catOf(w)?.id||w.kind)===g.id);
+function tally(){const n=S.wishes.length;$('#gsay').textContent=n?`${n} goal${n===1?'':'s'} in your sky`:'Add your first goal to light up the sky'}
+function pickRow(id){gOn=id;for(const r of $('#glist').querySelectorAll('.gl'))r.classList.toggle('on',r.dataset.id===id)}
+async function goalPic(w,f){try{await setPic(w.id,await shrink(f));w.fx=w.fy=.5;save();spots();redo(w);$('#gsay').textContent='Photo added'}catch(_){$('#gsay').textContent='That file could not be read. Try a JPG or PNG.'}}
+function pasteGoal(e){const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(!f)return;e.preventDefault();const w=S.wishes.find(w=>w.id===gOn);if(w)goalPic(w,f);else $('#gsay').textContent='Click a goal first, then paste its photo'}
+const redo=w=>{const o=$(`#glist .gl[data-id="${w.id}"]`);if(o)o.replaceWith(goalRow(w))};
+function goalRow(w){
+  const p=pics.get(w.id),row=el('div','gl'+(gOn===w.id?' on':'')),ph=el('label','ph',p?'':'Add photo'),box=el('div'),name=w.text||'photo goal';row.dataset.id=w.id;
+  const up=el('label','file',p?'Change photo':'Upload photo'),f=el('input','vh');f.type='file';f.accept='image/*';f.id='gf'+w.id;f.setAttribute('aria-label',(p?'Change photo for ':'Upload a photo for ')+name);f.onchange=()=>{if(f.files[0])goalPic(w,f.files[0])};up.append(f);
+  ph.htmlFor=f.id;if(p)ph.style.backgroundImage=`url(${p.url})`;
+  const t=el('textarea','nm'),c=el('input','cp'),grow=()=>{t.style.height='auto';t.style.height=t.scrollHeight+1+'px'};t.rows=1;t.value=w.text;requestAnimationFrame(grow);t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();c.focus()}};t.maxLength=80;t.placeholder='Write your goal';t.setAttribute('aria-label','Goal');c.value=w.cap||'';c.maxLength=40;c.placeholder='Short caption (optional)';c.setAttribute('aria-label','Short caption for '+name);
+  t.oninput=()=>{grow();w.text=t.value.replace(/\n/g,' ');pin.href=find();save()};c.oninput=()=>{w.cap=c.value;save()};t.onchange=c.onchange=()=>spots();
+  const ac=el('div','ac'),pin=el('a','','Pinterest'),more=el('button','','Month and steps'),del=el('button','','Delete'),find=()=>'https://www.pinterest.com/search/pins/?q='+encodeURIComponent((w.text||'2027 vision board')+' aesthetic');
+  pin.href=find();pin.target='_blank';pin.rel='noopener';pin.setAttribute('aria-label','Find a photo on Pinterest for '+name);more.setAttribute('aria-label','Set a month and steps for '+name);del.setAttribute('aria-label','Delete '+name);
+  pin.onclick=()=>{if(!row.querySelector('.how'))box.append(el('p','how',TOUCH?'Save a picture you love to your phone, come back here and tap Upload photo.':`Copy a picture you love, come back here and press ${/Mac/.test(navigator.platform)?'⌘V':'Ctrl+V'}.`))};
+  more.onclick=()=>{$('#goals').close();setMonth(null);openPanel(w.id)};
+  del.onclick=()=>{const i=S.wishes.indexOf(w),blob=pics.get(w.id)?.blob,g=el('div','gone'),u=el('button','','Undo');S.wishes.splice(i,1);forget(w.id);save();spots();tally();heads();
+    g.append(el('span','','Goal deleted'),u);u.onclick=async()=>{if(blob)await setPic(w.id,blob);S.wishes.splice(i,0,w);save();spots();tally();const n=goalRow(w);g.replaceWith(n);heads();n.querySelector('.nm').focus()};row.replaceWith(g);u.focus()};
+  ac.append(pin,up,more,del);box.append(t,c,ac);row.append(ph,box);row.addEventListener('focusin',()=>pickRow(w.id));row.addEventListener('pointerdown',()=>pickRow(w.id));return row}
+function heads(){for(const g of groups()){const s=$(`#glist [data-g="${g.id}"]`);if(!s)continue;const n=within(g).length;s.querySelector('b').textContent=n?`${n} goal${n===1?'':'s'}`:'';const ex=s.querySelector('.ex'),has=new Set(S.wishes.map(w=>w.text));let left=0;for(const b of ex.querySelectorAll('button')){b.hidden=has.has(b.textContent);left+=!b.hidden}ex.hidden=!left||n>=g.x.length;const r=s.querySelector('.rm');if(r)r.hidden=!!n}}
+function addGoal(g,text,rows){const w=make(text,null);w.kind=g.k;if(g.mine)w.cat=g.id;if(!S.wishes.length)S.since=stamp();S.wishes.push(w);fresh.add(w.id);born.set(w.id,Infinity);gOn=w.id;save();spots();rows.append(goalRow(w));pickRow(w.id);heads();$('#gsay').textContent='Goal added. Give it a photo, or add another.'}
+function section(g){
+  const s=el('section','ct'),h=el('header'),c=el('canvas'),rows=el('div'),f=el('form','ad'),i=el('input'),b=el('button','add2','Add'),x=el('div','ex');s.dataset.g=g.id;
+  c.width=c.height=104;c.setAttribute('aria-hidden','true');for(let i=0;i<3;i++)bloom(c.getContext('2d'),g.k,g.c,52,52,47,1,3);h.append(c,el('h3','',g.n),el('b'),el('small','',g.h));
+  rows.append(...within(g).map(goalRow));i.maxLength=80;i.autocomplete='off';i.placeholder=`Add a ${g.a}`;i.setAttribute('aria-label',`New goal in ${g.n}`);b.type='submit';b.setAttribute('aria-label',`Add to ${g.n}`);
+  f.onsubmit=e=>{e.preventDefault();const t=i.value.trim();if(!t)return i.focus();i.value='';addGoal(g,t,rows);i.focus()};f.append(i,b);
+  x.append(el('span','','Examples, tap to add:'),...g.x.map(t=>{const b=el('button','',t);b.onclick=()=>{addGoal(g,t,rows);rows.lastElementChild.querySelector('.nm').focus({preventScroll:true})};return b}));
+  s.append(h,rows,f,x);
+  if(g.mine){const r=el('button','rm','Remove this category');r.onclick=()=>{S.cats=S.cats.filter(c=>c.id!==g.id);save();s.remove();$('#gname').focus()};s.append(r)}
+  return s}
+function openGoals(){closePanel();gOn=null;$('#glist').replaceChildren(...groups().map(section));heads();tally();$('#goals').showModal();$('#goals').scrollTop=0}
+$('#toGoals').onclick=$('#plan').onclick=openGoals;
+$('#gdone').onclick=()=>$('#goals').close();
+$('#goals').addEventListener('close',()=>{setMonth(null);const t=performance.now();let i=0;for(const id of fresh)if(S.wishes.some(w=>w.id===id))born.set(id,t+300+i++*220);if(i)boom(.3);fresh.clear();spots()}); // new goals launch together when the list closes
+$('#gnew').onsubmit=e=>{e.preventDefault();const n=$('#gname').value.trim();if(!n)return $('#gname').focus();
+  const same=groups().find(g=>g.n.toLowerCase()===n.toLowerCase());if(!same)S.cats.push({id:'c'+uid(),n,i:S.cats.length?Math.max(...S.cats.map(c=>c.i))+1:0});save();$('#gname').value='';
+  if(!same){$('#glist').append(section(groups().at(-1)));heads()}const s=same?$(`#glist [data-g="${same.id}"]`):$('#glist').lastElementChild;$('#gsay').textContent=same?`You already have ${same.n}`:`${n} added. Write your first goal in it.`;s.querySelector('.ad input').focus()};
 
 /* ---------- voice ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let ear=null;
@@ -849,10 +944,11 @@ function fillPanel(){const w=sel,p=pics.get(w.id);
   $('#pword').textContent=p?'Change photo':'Add a photo';$('#pdel').hidden=!p;$('#pin').hidden=$('#pinhow').hidden=!!p;$('#phint').textContent=p?'Drag the photo to reframe it':TOUCH?'':'or paste one here';
   $('#pin').href='https://www.pinterest.com/search/pins/?q='+encodeURIComponent((w.text||'2027 vision board')+' aesthetic');
   if(document.activeElement!==$('#ptext'))$('#ptext').value=w.text;$('#pmonth').value=w.month??'';$('#psize').value=w.size;listSteps();
-  $('#kname').textContent=KIND[w.kind].n;$('#kinds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===w.kind));
+  $('#kname').textContent=catOf(w)?.n||KIND[w.kind].n;if(document.activeElement!==$('#pcap'))$('#pcap').value=w.cap||'';$('#kinds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!catOf(w)&&b.dataset.k===w.kind));
   $('#true').setAttribute('aria-pressed',w.done);$('#true').textContent=w.done?'Came true':'It came true'}
 const edit=f=>{if(!sel)return;f(sel);save();fillPanel();spots()};
 $('#ptext').oninput=e=>edit(w=>w.text=e.target.value.replace(/\n/g,' '));
+$('#pcap').oninput=e=>edit(w=>w.cap=e.target.value);
 function tick(w,s,on){s.d=on;save();spots();if(on&&!w.done&&!$('#mine').open&&w.steps.every(s=>s.d))toast('Every step is done. Did it come true?','Yes, it did',()=>{w.done=true;born.set(w.id,performance.now());boom();save();spots();if(sel===w)fillPanel()})}
 function check(w,s){const l=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');c.type='checkbox';c.checked=s.d;t.textContent=s.t;c.onchange=()=>tick(w,s,c.checked);l.append(c,t);return l}
 function listSteps(){const w=sel;$('#slist').replaceChildren(...w.steps.map(s=>{const d=document.createElement('div'),b=document.createElement('button');d.className='st';b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove step: '+s.t);b.onclick=()=>{w.steps=w.steps.filter(o=>o!==s);save();listSteps();$('#pstep').focus()};d.append(check(w,s),b);return d}));$('.addst').hidden=w.steps.length>=6}
@@ -860,7 +956,7 @@ function addStep(){const t=$('#pstep').value.trim();if(!sel||!t)return;$('#pstep
 $('#pstep').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addStep()}};$('#pstep').onchange=addStep;$('#sadd').onclick=()=>{addStep();$('#pstep').focus()};
 $('#pmonth').onchange=e=>edit(w=>{w.month=e.target.value===''?null:+e.target.value;if(month!=null)setMonth(w.month)});
 $('#psize').onchange=e=>edit(w=>{w.size=+e.target.value;for(const k in w.pos)if(!w.pos[k].pin)delete w.pos[k]});
-$('#kinds').onclick=e=>{const b=e.target.closest('button');if(b)edit(w=>{w.kind=b.dataset.k;born.set(w.id,performance.now()-750)})};
+$('#kinds').onclick=e=>{const b=e.target.closest('button');if(b)edit(w=>{w.kind=b.dataset.k;delete w.cat;born.set(w.id,performance.now()-750)})};
 $('#true').onclick=()=>edit(w=>{w.done=!w.done;if(w.done){born.set(w.id,performance.now());boom()}});
 $('#ppic').onchange=e=>{const f=e.target.files[0];if(f)photos([f]);e.target.value=''};
 $('#pdel').onclick=()=>{forget(sel.id);fillPanel()};
@@ -933,7 +1029,8 @@ $('#ics').onclick=()=>{
 $('#bak').onclick=async()=>{const p={};for(const[id,v]of pics)p[id]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(v.blob)});give(new Blob([JSON.stringify({app:'2027-in-lights',state:S,photos:p})],{type:'application/json'}),'2027-in-lights-backup.json')};
 $('#res').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='2027-in-lights'||!Array.isArray(d.state.wishes))throw 0;let n=0;
-    for(const o of d.state.wishes){if(S.wishes.some(w=>w.id===o.id))continue;const w={...make(''),month:null};w.id=String(o.id||uid());w.text=String(o.text||'').slice(0,80);w.steps=stepsOf(o);w.kind=KIND[o.kind]?o.kind:'life';w.month=Number.isInteger(o.month)&&o.month>=0&&o.month<12?o.month:null;w.done=!!o.done;w.size=[.75,1,1.4].includes(o.size)?o.size:1;
+    for(const c of Array.isArray(d.state.cats)?d.state.cats:[])if(c&&c.id&&c.n&&!S.cats.some(o=>o.id===String(c.id)))S.cats.push({id:String(c.id),n:String(c.n).slice(0,30),i:Math.abs(c.i|0)});
+    for(const o of d.state.wishes){if(S.wishes.some(w=>w.id===o.id))continue;const w={...make(''),month:null};w.id=String(o.id||uid());w.text=String(o.text||'').slice(0,80);w.cap=String(o.cap||'').slice(0,40);w.steps=stepsOf(o);w.kind=KIND[o.kind]?o.kind:'life';if(S.cats.some(c=>c.id===o.cat))w.cat=o.cat;w.month=Number.isInteger(o.month)&&o.month>=0&&o.month<12?o.month:null;w.done=!!o.done;w.size=[.75,1,1.4].includes(o.size)?o.size:1;
       for(const k of['fx','fy'])if(o[k]>=0&&o[k]<=1)w[k]=o[k];for(const k of['tall','mid','wide']){const p=o.pos?.[k];if(p&&isFinite(p.x)&&isFinite(p.y))w.pos[k]={x:+p.x,y:+p.y,...(p.pin?{pin:1}:{})}}
       const u=d.photos?.[o.id];if(typeof u==='string'&&u.startsWith('data:image/'))await setPic(w.id,await(await fetch(u)).blob());S.wishes.push(w);n++}
     if(!S.letter&&d.state.letter){S.letter=String(d.state.letter);S.sealed=!!d.state.sealed}
