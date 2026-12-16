@@ -66,6 +66,7 @@ One HTML file with plain CSS and JavaScript. There is no framework, build step o
 | --- | --- |
 | `index.html` | The whole app |
 | `preview.jpg` | The picture shown when the link is shared |
+| `favicon.ico`, `apple-touch-icon.png` | Icons for browser tabs and phone home screens |
 
 - **Canvas 2D** draws the sky, the fireworks, the wallpapers and the video frames
 - **Web Audio** plays the music and firework sounds, generated live with no audio files
