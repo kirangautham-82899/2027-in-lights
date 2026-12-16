@@ -105,6 +105,16 @@ label.f{display:grid;gap:6px;font-size:14px;color:var(--soft)}
 .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1}
 .x:hover{background:#D9E5F0}
 
+#pinhow summary{min-height:32px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;font-weight:500;list-style:none;border-radius:8px}
+#pinhow summary::-webkit-details-marker{display:none}
+#pinhow summary::after{content:"";width:7px;height:7px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#pinhow[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#pinhow ol{list-style:none;counter-reset:n;margin:8px 0 0;padding:0;display:grid}
+#pinhow li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;position:relative;padding-bottom:14px;font-size:15px;line-height:28px}
+#pinhow li:last-child{padding-bottom:0}
+#pinhow li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center}
+#pinhow li:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+#pinhow li span{line-height:1.4;padding-top:4px}
 #steps{border:0;padding:0;margin:0;min-width:0}
 #steps legend{font-size:14px;color:var(--soft);padding:0;margin-bottom:2px}
 .st{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}
@@ -288,6 +298,7 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
     <a id="pin" target="_blank" rel="noopener">Find one on Pinterest</a>
     <button id="pdel">Remove photo</button>
     <small id="phint"></small></div></div>
+  <details id="pinhow"><summary>How to add a Pinterest photo</summary><ol id="pinsteps"></ol></details>
   <label class="f">Wish<textarea id="ptext" rows="2" maxlength="80"></textarea></label>
   <fieldset id="kinds"><legend>Firework: <span id="kname"></span></legend></fieldset>
   <div class="two">
@@ -835,7 +846,7 @@ function openPanel(id){sel=S.wishes.find(w=>w.id===id);if(!sel)return;$('#panel'
 function closePanel(){if(!sel)return;addStep();const id=sel.id;sel=null;$('#panel').hidden=true;spots();[...$('#spots').children].find(b=>b.dataset.id===id)?.focus({preventScroll:true})}
 function fillPanel(){const w=sel,p=pics.get(w.id);
   $('#lens').style.backgroundImage=p?`url(${p.url})`:'';$('#lens').style.backgroundPosition=`${w.fx*100}% ${w.fy*100}%`;$('#lens').classList.toggle('has',!!p);
-  $('#pword').textContent=p?'Change photo':'Add a photo';$('#pdel').hidden=!p;$('#pin').hidden=!!p;$('#phint').textContent=p?'Drag the photo to reframe it':TOUCH?'':'or paste one here';
+  $('#pword').textContent=p?'Change photo':'Add a photo';$('#pdel').hidden=!p;$('#pin').hidden=$('#pinhow').hidden=!!p;$('#phint').textContent=p?'Drag the photo to reframe it':TOUCH?'':'or paste one here';
   $('#pin').href='https://www.pinterest.com/search/pins/?q='+encodeURIComponent((w.text||'2027 vision board')+' aesthetic');
   if(document.activeElement!==$('#ptext'))$('#ptext').value=w.text;$('#pmonth').value=w.month??'';$('#psize').value=w.size;listSteps();
   $('#kname').textContent=KIND[w.kind].n;$('#kinds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===w.kind));
@@ -854,6 +865,11 @@ $('#true').onclick=()=>edit(w=>{w.done=!w.done;if(w.done){born.set(w.id,performa
 $('#ppic').onchange=e=>{const f=e.target.files[0];if(f)photos([f]);e.target.value=''};
 $('#pdel').onclick=()=>{forget(sel.id);fillPanel()};
 $('#pclose').onclick=closePanel;
+/* five steps from Pinterest to this wish; phones save the picture, computers copy and paste it */
+const PIN=TOUCH?['Tap “Find one on Pinterest”','Open a picture you love','Save the image to your phone','Come back to this wish','Tap “Add a photo” and choose it']
+ :['Click “Find one on Pinterest”','Open a picture you love','Right-click it and choose “Copy image”','Come back to this wish',`Press ${/Mac/.test(navigator.platform)?'⌘V':'Ctrl+V'} to paste it`];
+$('#pinsteps').replaceChildren(...PIN.map(s=>{const l=document.createElement('li'),x=document.createElement('span');x.textContent=s;l.append(x);return l}));
+$('#pin').addEventListener('click',()=>$('#pinhow').open=true); // ready to follow on the way back
 $('#pshare').onclick=async()=>{ // one wish on its own sky, sized for a post
   const c=document.createElement('canvas'),v=view(c,1080,1350,'video'),all=S.wishes;
   S.wishes=[{...sel,size:1.7,pos:{mid:{x:.5,y:.42}}}];try{paint(v,0,true)}finally{S.wishes=all}
