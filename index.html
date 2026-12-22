@@ -422,6 +422,7 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
 {
 const $=s=>document.querySelector(s),TAU=Math.PI*2;
 const uid=()=>Math.random().toString(36).slice(2,10);
+const cleanId=v=>String(v??'').replace(/[^\w-]/g,'').slice(0,40)||uid(); // ids from storage or a backup file: letters, digits, - and _ only
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=p=>1-Math.pow(1-clamp(p,0,1),3);
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -471,7 +472,7 @@ const stepsOf=w=>(Array.isArray(w.steps)?w.steps:w.step?[{t:w.step,d:false}]:[])
 if(!Array.isArray(S.cats))S.cats=[];
 const seen=new Set();
 S.cats=S.cats.filter(c=>c&&c.id&&c.n).map(c=>({id:String(c.id),n:String(c.n).slice(0,30),i:Math.abs(c.i|0)}));
-S.wishes=S.wishes.filter(w=>w&&typeof w==='object'&&(w.id=String(w.id||uid()))&&!seen.has(w.id)&&seen.add(w.id));
+S.wishes=S.wishes.filter(w=>w&&typeof w==='object'&&(w.id=cleanId(w.id))&&!seen.has(w.id)&&seen.add(w.id));
 for(const w of S.wishes){w.steps=stepsOf(w);delete w.step;w.text=String(w.text??'').slice(0,80);w.cap=String(w.cap??'').slice(0,40);if(!KIND[w.kind])w.kind='life';w.done=!!w.done;
   if(!Number.isInteger(w.month)||w.month<0||w.month>11)w.month=null;if(![.75,1,1.4].includes(w.size))w.size=1;for(const k of['fx','fy'])if(!(w[k]>=0&&w[k]<=1))w[k]=.5;
   const p=w.pos&&typeof w.pos==='object'?w.pos:{};w.pos={};for(const k of['tall','mid','wide'])if(Number.isFinite(p[k]?.x)&&Number.isFinite(p[k]?.y))w.pos[k]=p[k]}
@@ -1099,7 +1100,7 @@ $('#vid').onclick=async()=>{
   rec.stop();await done;await give(new Blob(parts,{type:type.split(';')[0]}),`2027-in-lights.${type.includes('mp4')?'mp4':'webm'}`)}catch(e){note('The recording stopped early. Try again.')}
   finally{if(tap)mus.disconnect(tap);stream?.getTracks().forEach(t=>t.stop());recording=false;dirty=true;$('#vid').disabled=false}};
 $('#ics').onclick=()=>{
-  const ws=S.wishes.filter(w=>w.month!=null&&!w.done),q=s=>s.replace(/[\;,]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n'),p=n=>String(n).padStart(2,'0'),ev=[];
+  const ws=S.wishes.filter(w=>w.month!=null&&!w.done),q=s=>s.replace(/[\\;,]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n'),p=n=>String(n).padStart(2,'0'),ev=[];
   if(!ws.length&&!S.sealed)return note('Give a wish a month first, and it becomes a calendar reminder.');
   const add=(id,m,d,t,n)=>ev.push('BEGIN:VEVENT',`UID:${id}@2027-in-lights`,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),`DTSTART;VALUE=DATE:2027${p(m+1)}${p(d)}`,'SUMMARY:'+q(t),...(n?['DESCRIPTION:'+q(n)]:[]),'END:VEVENT');
   ws.forEach(w=>add(w.id,w.month,1,'This month: '+(w.text||'a wish from your 2027 sky'),w.steps.filter(s=>!s.d).map(s=>'- '+s.t).join('\n')));if(S.sealed)add('letter',11,31,'Open your letter from the start of 2027');
@@ -1108,10 +1109,10 @@ $('#bak').onclick=async()=>{const p={};for(const[id,v]of pics)p[id]=await new Pr
 $('#res').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='2027-in-lights'||!Array.isArray(d.state.wishes))throw 0;let n=0;
     for(const c of Array.isArray(d.state.cats)?d.state.cats:[])if(c&&c.id&&c.n&&!S.cats.some(o=>o.id===String(c.id)))S.cats.push({id:String(c.id),n:String(c.n).slice(0,30),i:Math.abs(c.i|0)});
-    for(const o of d.state.wishes){if(S.wishes.some(w=>w.id===o.id))continue;const w={...make(''),month:null};w.id=String(o.id||uid());w.text=String(o.text||'').slice(0,80);w.cap=String(o.cap||'').slice(0,40);w.steps=stepsOf(o);w.kind=KIND[o.kind]?o.kind:'life';if(S.cats.some(c=>c.id===o.cat))w.cat=o.cat;w.month=Number.isInteger(o.month)&&o.month>=0&&o.month<12?o.month:null;w.done=!!o.done;w.size=[.75,1,1.4].includes(o.size)?o.size:1;
+    for(const o of d.state.wishes){if(!o||typeof o!=='object')continue;const oid=cleanId(o.id);if(S.wishes.some(w=>w.id===oid))continue;const w={...make(''),month:null};w.id=oid;w.text=String(o.text||'').slice(0,80);w.cap=String(o.cap||'').slice(0,40);w.steps=stepsOf(o);w.kind=KIND[o.kind]?o.kind:'life';if(S.cats.some(c=>c.id===o.cat))w.cat=o.cat;w.month=Number.isInteger(o.month)&&o.month>=0&&o.month<12?o.month:null;w.done=!!o.done;w.size=[.75,1,1.4].includes(o.size)?o.size:1;
       for(const k of['fx','fy'])if(o[k]>=0&&o[k]<=1)w[k]=o[k];for(const k of['tall','mid','wide']){const p=o.pos?.[k];if(p&&isFinite(p.x)&&isFinite(p.y))w.pos[k]={x:+p.x,y:+p.y,...(p.pin?{pin:1}:{})}}
       const u=d.photos?.[o.id];if(typeof u==='string'&&u.startsWith('data:image/'))await setPic(w.id,await(await fetch(u)).blob());S.wishes.push(w);n++}
-    if(!S.letter&&d.state.letter){S.letter=String(d.state.letter);S.sealed=!!d.state.sealed}
+    if(!S.letter&&d.state.letter){S.letter=String(d.state.letter).slice(0,20000);S.sealed=!!d.state.sealed}
     if(!S.log?.length&&Array.isArray(d.state.log))S.log=d.state.log.filter(l=>Number.isInteger(l.m)&&l.m>=0&&l.m<12&&Number.isInteger(l.y)).map(l=>({y:l.y,m:l.m,note:String(l.note||'').slice(0,200)}));
     save();spots();shot();note(n?`Restored ${n} wish${n===1?'':'es'}.`:'Everything in that backup is already here.')}
   catch(_){note('That is not a 2027 in lights backup. Choose the .json file you saved from here.')}};
