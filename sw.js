@@ -1,7 +1,7 @@
 /* 2027 in lights: lets the page open without a connection.
    Pages are fetched fresh when online and fall back to the saved copy when not.
    Wishes are never stored here: they live in the browser's own storage. */
-const CACHE = 'lights2027-v1';
+const CACHE = 'lights2027-v2';
 const CORE = ['./', 'manifest.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
@@ -27,14 +27,15 @@ self.addEventListener('fetch', e => {
 
   // the page itself: network first, so updates arrive straight away; saved copy when offline or very slow
   if (req.mode === 'navigate') {
+    const key = url.origin + url.pathname; // each page keeps its own copy; ignore ?utm and similar
     e.respondWith((async () => {
-      const net = fetch(req).then(res => put('./', res));
-      const slow = new Promise(r => setTimeout(r, 4000)).then(() => caches.match('./'));
+      const net = fetch(req).then(res => put(key, res));
+      const slow = new Promise(r => setTimeout(r, 4000)).then(() => caches.match(key));
       try {
         const res = await Promise.race([net, slow.then(c => c || net)]);
         return res || await net;
       } catch (_) {
-        return (await caches.match('./')) || Response.error();
+        return (await caches.match(key)) || (await caches.match('./')) || Response.error();
       }
     })());
     return;

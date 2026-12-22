@@ -78,6 +78,7 @@ One HTML file with plain CSS and JavaScript. There is no framework, build step o
 | `index.html` | The whole app |
 | `sw.js` | Lets the app open without a connection |
 | `manifest.webmanifest`, `icon-*.png` | Name and icons for installing it on a home screen |
+| `vision-board-2027/index.html` | A guide to making a 2027 vision board, with ideas and questions people ask |
 | `robots.txt`, `sitemap.xml` | Help search engines find the site |
 | `preview.jpg` | The picture shown when the link is shared |
 | `favicon.ico`, `apple-touch-icon.png` | Icons for browser tabs and phone home screens |
