@@ -9,6 +9,14 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='15'/%3E%3C/clipPath%3E%3Cg clip-path='url%28%23c%29'%3E%3Cpath fill='%23F4BACD' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23FFE6D6' d='M0 54h64v10H0z'/%3E%3C/g%3E%3Cpath stroke='%23fff' stroke-width='3.4' d='M32 54V32'/%3E%3Cg stroke-width='3.4' stroke-linecap='round'%3E%3Cpath stroke='%23E39A1B' d='M34.7 33.5L39.8 45.9M25.5 29.7L13.1 34.8M29.3 20.5L24.2 8.1M38.5 24.3L50.9 19.2'/%3E%3Cpath stroke='%23C2366E' d='M38.5 29.7L50.9 34.8M29.3 33.5L24.2 45.9M25.5 24.3L13.1 19.2M34.7 20.5L39.8 8.1'/%3E%3C/g%3E%3Cg fill='%23E39A1B'%3E%3Ccircle cx='39.8' cy='45.9' r='4.1'/%3E%3Ccircle cx='13.1' cy='34.8' r='4.1'/%3E%3Ccircle cx='24.2' cy='8.1' r='4.1'/%3E%3Ccircle cx='50.9' cy='19.2' r='4.1'/%3E%3C/g%3E%3Cg fill='%23C2366E'%3E%3Ccircle cx='50.9' cy='34.8' r='4.1'/%3E%3Ccircle cx='24.2' cy='45.9' r='4.1'/%3E%3Ccircle cx='13.1' cy='19.2' r='4.1'/%3E%3Ccircle cx='39.8' cy='8.1' r='4.1'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="alternate icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027 in lights">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>/* visitor counts from Vercel Web Analytics: no cookies, and nothing you type is sent */
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+if(location.protocol==='https:'&&!/github\.io$/.test(location.hostname)){const a=document.createElement('script');a.defer=true;a.src='/_vercel/insights/script.js';document.head.append(a)}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027 in lights">
 <meta property="og:description" content="A vision board made of fireworks. Type a wish for 2027 and watch it light up the sky.">
@@ -247,6 +255,8 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
 .acts>*{display:block;text-align:left;padding:8px 0;min-height:44px;border-top:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px}
 .acts small{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--soft)}
 .acts>*:hover{border-color:var(--ink)}
+.asteps{margin:18px 0 0;padding-left:22px;display:grid;gap:10px;max-width:56ch}.asteps li::marker{font-weight:600}
+.aend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}.aend .quiet{font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 
 @media(max-width:700px){
  #year>button{padding:0 7px;font-size:14px}
@@ -383,12 +393,19 @@ dialog p{margin:0;color:var(--soft);max-width:56ch}
     <div class="seg" id="devs" role="group" aria-label="Screen"></div>
     <div id="skies" role="group" aria-label="Sky colour"></div>
     <button class="solid" id="png">Save wallpaper</button>
-    <div class="acts"><button id="vid">Save as video<small>Your wishes launching, sized for stories</small></button><button id="ics">Add to calendar<small>A reminder in each wish’s month</small></button><button id="bak">Back up<small>A file that keeps everything safe</small></button><label class="file">Restore<small>Bring back a saved backup</small><input type="file" accept=".json,application/json" class="vh" id="res"></label></div>
+    <div class="acts"><button id="vid">Save as video<small>Your wishes launching, sized for stories</small></button><button id="ics">Add to calendar<small>A reminder in each wish’s month</small></button><button id="bak">Back up<small>A file that keeps everything safe</small></button><label class="file">Restore<small>Bring back a saved backup</small><input type="file" accept=".json,application/json" class="vh" id="res"></label><button id="toApp" hidden>Get the app<small>Open it from your home screen, even offline</small></button></div>
     <p id="knote">Your wishes stay in this browser on this device.</p>
   </div></div>
 </dialog>
 
 <dialog id="out" aria-label="Save image"><button class="x" data-close aria-label="Close">×</button><h2>Save to Photos</h2><p>Touch and hold the picture, then choose Save to Photos.</p><img id="oimg" alt="Your 2027 wallpaper" style="display:block;max-width:100%;max-height:60vh;margin:20px auto 0;border-radius:14px"></dialog>
+<dialog id="app" aria-labelledby="ah">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h2 id="ah">Get the app</h2>
+  <p id="aintro">Open 2027 in lights from your home screen like any other app. It works without a connection, and your browser is far less likely to clear your wishes.</p>
+  <ol id="asteps" class="asteps"></ol>
+  <div class="aend"><button class="solid" id="ago" hidden>Install</button><button class="quiet" id="abak" hidden>Back up first</button></div>
+</dialog>
 <div id="spot" hidden></div>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="th" aria-describedby="tp" hidden><h2 id="th"></h2><p id="tp"></p><div class="end"><span id="tn"></span><button class="quiet" id="tskip">Skip</button><button class="solid" id="tgo"></button></div></div>
 <div id="toast" role="status"><span></span><button hidden></button></div>
@@ -692,7 +709,7 @@ $('#spots').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 const make=(text,m=month)=>({id:uid(),text,kind:guess(text),month:m,steps:[],done:false,size:1,fx:.5,fy:.5,pos:{}});
 let pend=null,reading=null;
 function pending(b){if(pend)URL.revokeObjectURL(pend.url);pend=b?{blob:b,url:URL.createObjectURL(b)}:null;$('#pick').style.backgroundImage=b?`url(${pend.url})`:'';$('#pick').classList.toggle('has',!!b)}
-async function launch(w,blob){if(blob)await setPic(w.id,blob);if(!S.wishes.length)S.since=stamp();S.wishes.push(w);born.set(w.id,performance.now());boom();save();spots()}
+async function launch(w,blob){if(blob)await setPic(w.id,blob);if(!S.wishes.length)S.since=stamp();S.wishes.push(w);born.set(w.id,performance.now());boom();save();spots();stat('Wish launched');keepSafe()}
 $('#wish').onsubmit=async e=>{e.preventDefault();if(reading)await reading;const t=$('#wtext').value.trim(),b=pend?.blob;if(!t&&!b){$('#wtext').focus();return}
   $('#wtext').value='';pending(null);const w=make(t);if(hinted&&hinted[1]===t)w.kind=hinted[0];hinted=null;$('#idea').textContent='Give me an idea';await launch(w,b);if(TOUCH)$('#wtext').blur();
   };
@@ -1090,6 +1107,42 @@ $('#res').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
     if(!S.log?.length&&Array.isArray(d.state.log))S.log=d.state.log.filter(l=>Number.isInteger(l.m)&&l.m>=0&&l.m<12&&Number.isInteger(l.y)).map(l=>({y:l.y,m:l.m,note:String(l.note||'').slice(0,200)}));
     save();spots();shot();note(n?`Restored ${n} wish${n===1?'':'es'}.`:'Everything in that backup is already here.')}
   catch(_){note('That is not a 2027 in lights backup. Choose the .json file you saved from here.')}};
+
+/* ---------- an app on the home screen, with wishes kept safe ---------- */
+function stat(name){try{window.va('event',{name})}catch(e){}} // anonymous counts only: never what anyone types
+const SOLO=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const INAPP=/FBAN|FBAV|Instagram|WhatsApp|Snapchat|LinkedInApp|Line\/|MicroMessenger|Twitter/i.test(navigator.userAgent);
+let installEvt=null,safeP;
+const stored=()=>safeP||(navigator.storage?.persisted?navigator.storage.persisted().catch(()=>false):Promise.resolve(false));
+function keepSafe(){ // after a wish: ask the browser to keep this site's data, and once suggest the app
+  if(!safeP&&navigator.storage?.persist)safeP=navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>false);
+  if(S.wishes.length>=2&&!SOLO&&!S.appHint&&(installEvt||IOS)){S.appHint=1;save();setTimeout(()=>{if(!document.querySelector('dialog[open]'))toast('Keep your wishes on your home screen','Get the app',openApp)},1800)}}
+function openApp(){
+  const has=S.wishes.length>0,st=[];$('#ago').hidden=!installEvt;$('#abak').hidden=true;
+  if(installEvt)st.push('Press Install below.','Open 2027 in lights from your home screen or app list. Your wishes are already there.');
+  else if(IOS&&INAPP)st.push('This page is open inside another app. Tap its menu (••• or ⋯) and choose Open in Safari.','In Safari, tap Share, then Add to Home Screen.');
+  else if(IOS){if(has){st.push('Back up first. On iPhone and iPad the Home Screen app starts empty, so you will bring your wishes across.');$('#abak').hidden=false}
+    st.push('Tap the Share button (the square with an arrow), then Add to Home Screen.','Open 2027 in lights from your Home Screen.');if(has)st.push('Choose Save, then Restore, and pick the backup file.')}
+  else if(TOUCH)st.push('Open your browser menu and choose Add to Home screen or Install app.','Open 2027 in lights from your home screen.');
+  else st.push('In Chrome or Edge, click the install icon at the right of the address bar, or open the menu and choose Install.','In Safari on a Mac, choose File, then Add to Dock.','Firefox cannot install sites, so bookmark this page instead.');
+  $('#asteps').replaceChildren(...st.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));
+  closePanel();if($('#keep').open)$('#keep').close();$('#app').showModal();stat('Get the app opened')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installEvt=null;$('#toApp').hidden=true;if($('#app').open)$('#app').close();toast('Installed. Find 2027 in lights on your home screen.');stat('App installed')});
+$('#toApp').hidden=SOLO;$('#toApp').onclick=openApp;
+$('#ago').onclick=async()=>{const e=installEvt;if(!e)return;installEvt=null;$('#ago').hidden=true;e.prompt();try{await e.userChoice}catch(_){}};
+$('#abak').onclick=()=>$('#bak').click();
+$('#bak').addEventListener('click',()=>{S.bakAt=Date.now();save();stat('Backup saved')});
+$('#res').addEventListener('change',()=>stat('Backup restored'));
+$('#png').addEventListener('click',()=>stat('Wallpaper saved'));
+$('#vid').addEventListener('click',()=>stat('Video saved'));
+$('#ics').addEventListener('click',()=>stat('Calendar added'));
+if(SOLO)stat('Opened as app');
+setTimeout(async()=>{ // a gentle backup reminder when the browser may clear things
+  const day=864e5,now=Date.now();if(S.wishes.length<3||now-(S.bakAt||0)<30*day||now-(S.bakNag||0)<14*day)return;
+  if(await stored()&&!(IOS&&!SOLO))return;if(document.querySelector('dialog[open]'))return;
+  S.bakNag=now;save();toast(S.bakAt?'It has been a while since your last backup':'Your wishes live only in this browser','Back up',()=>$('#bak').click())},25000);
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- time, messages, start ---------- */
 let tt;function toast(m,act,f){const t=$('#toast'),b=t.lastElementChild;t.firstElementChild.textContent=m;b.hidden=!act;b.textContent=act||'';b.onclick=()=>{t.classList.remove('on');f()};t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),act?7000:4500)}

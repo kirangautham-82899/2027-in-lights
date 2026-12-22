@@ -6,7 +6,7 @@ A vision board made of fireworks. Type a wish for 2027, watch it light up the sk
 
 [![Three wishes glowing as fireworks above the numerals 2027, reflected in water at dawn](preview.jpg)](https://2027-in-lights.vercel.app)
 
-It runs in the browser on a phone or a laptop. There is nothing to install and no account to create.
+It runs in the browser on a phone or a laptop. There is no account to create, and you can add it to your home screen to use it like an app, even offline.
 
 ## How to use it
 
@@ -15,6 +15,15 @@ It runs in the browser on a phone or a laptop. There is nothing to install and n
 3. **Make it yours.** Click a firework to add a photo, a month, a short caption and small steps.
 4. **Keep going.** Tick off steps, check in each month, and mark a wish when it comes true.
 5. **Take it with you.** Save your sky as a wallpaper and see your wishes every day.
+
+## Use it like an app
+
+Open **Save → Get the app** for steps on your device.
+
+- **Android, Chrome and Edge:** press Install. Your wishes come with you.
+- **iPhone and iPad:** in Safari, tap Share, then Add to Home Screen. The Home Screen app keeps its own storage, so back up first and restore inside the app.
+
+Once installed it opens without a connection, and the browser is far less likely to clear your wishes. Safari can delete a website's data after seven days without a visit, but not for an app on the Home Screen.
 
 ## What it can do
 
@@ -33,7 +42,7 @@ It runs in the browser on a phone or a laptop. There is nothing to install and n
 
 ## Your privacy
 
-Wishes, photos, letters and songs are stored in your own browser. They are not uploaded, and the site has no server or database of its own. This also means that:
+Wishes, photos, letters and songs are stored in your own browser. They are not uploaded, and the site has no server or database of its own. The site asks the browser to keep this data rather than clear it when space runs low, and reminds you to back up now and then. This also means that:
 
 - your wishes do not follow you to another device or browser
 - clearing your browser data deletes them
@@ -41,6 +50,8 @@ Wishes, photos, letters and songs are stored in your own browser. They are not u
 To keep them safe or move them, use **Save → Back up**, then **Restore** on the other device. A song you added is not part of the backup.
 
 Three features contact another service: fonts load from Google Fonts, the Pinterest link opens a Pinterest search for your wish, and some browsers send speech to their own service to turn it into text.
+
+Visits are counted with Vercel Web Analytics, which uses no cookies and does not identify you. It records page views and a few anonymous actions, such as "Wish launched" or "Wallpaper saved". It never sees what you write.
 
 ## Good to know
 
@@ -65,12 +76,16 @@ One HTML file with plain CSS and JavaScript. There is no framework, build step o
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole app |
+| `sw.js` | Lets the app open without a connection |
+| `manifest.webmanifest`, `icon-*.png` | Name and icons for installing it on a home screen |
+| `robots.txt`, `sitemap.xml` | Help search engines find the site |
 | `preview.jpg` | The picture shown when the link is shared |
 | `favicon.ico`, `apple-touch-icon.png` | Icons for browser tabs and phone home screens |
 
 - **Canvas 2D** draws the sky, the fireworks, the wallpapers and the video frames
 - **Web Audio** plays the music and firework sounds, generated live with no audio files
 - **localStorage** keeps wishes, and **IndexedDB** keeps photos and songs
+- A **service worker** saves the page for offline use. It fetches the latest version whenever you are online
 
 ## Deploy your own copy
 
