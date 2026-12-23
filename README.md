@@ -78,7 +78,9 @@ One HTML file with plain CSS and JavaScript. There is no framework, build step o
 | `index.html` | The whole app |
 | `sw.js` | Lets the app open without a connection |
 | `manifest.webmanifest`, `icon-*.png` | Name and icons for installing it on a home screen |
-| `vision-board-2027/index.html` | A guide to making a 2027 vision board, with ideas and questions people ask |
+| `*/index.html` folders | Guide pages: how to make a vision board, 100 ideas, wallpapers, digital boards, 2027 goals, students and couples |
+| `guides.css` | The look shared by the guide pages |
+| `tools/make-guides.py` | Writes the guide pages and the sitemap. Edit the text there, run `python tools/make-guides.py`, and commit. Not published |
 | `robots.txt`, `sitemap.xml` | Help search engines find the site |
 | `preview.jpg` | The picture shown when the link is shared |
 | `favicon.ico`, `apple-touch-icon.png` | Icons for browser tabs and phone home screens |
